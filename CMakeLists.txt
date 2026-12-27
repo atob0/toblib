@@ -1,18 +1,18 @@
 cmake_minimum_required(VERSION 3.16)
-project(fih VERSION 3.2.0 LANGUAGES CXX)
+project(toblib VERSION 1.0.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_library(fih INTERFACE)
-add_library(fih::fih ALIAS fih)
+add_library(toblib INTERFACE)
+add_library(toblib::toblib ALIAS toblib)
 
-target_include_directories(fih INTERFACE
+target_include_directories(toblib INTERFACE
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src>
     $<INSTALL_INTERFACE:include>
 )
-target_compile_features(fih INTERFACE cxx_std_17)
+target_compile_features(toblib INTERFACE cxx_std_17)
 
 option(FIH_BUILD_TESTS "Build tests" OFF)
 option(FIH_INSTALL     "Generate install/export rules" OFF)
@@ -34,7 +34,7 @@ if (FIH_INSTALL)
     )
 
     install(EXPORT fihTargets
-        NAMESPACE fih::
+        NAMESPACE toblib::
         FILE fihTargets.cmake
         DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/fih
     )
