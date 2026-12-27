@@ -1,10 +1,8 @@
 
-# fih — DryFish's Console Utilities Library
+# toblib — ATob Console Utilities Library
 
 A **simple, easy-to-use** console utilities library for command-line applications in C++.
 
-> fih (from *fish*, from *dryfish* — its author). Also a meme.
->
 > I built this because I'm too lazy to rewrite things that should just be a function.
 
 ---
@@ -24,20 +22,20 @@ A **simple, easy-to-use** console utilities library for command-line application
 - Clone the repository
   ```bash
   # SSH
-  git clone git@github.com:dryfish09/fih.git
+  git clone git@github.com:atob0/toblib.git
 
   # or HTTPS
-  git clone https://github.com/dryfish09/fih.git
+  git clone https://github.com/atob0/toblib.git
   ```
 - Copy the source into your project
   ```bash
-  cd fih/src && cp -r * /path/to/your/project
+  cd toblib/src && cp -r * /path/to/your/project
   ```
 - Start coding 🎉
 
 ### Option B — CMake + `FetchContent` (recommended)
 
-`fih` is a CMake-friendly **header-only (INTERFACE) library**. It exposes the namespaced target `fih::fih`, so you can pull it in with `FetchContent` without touching your system.
+`toblib` is a CMake-friendly **header-only (INTERFACE) library**. It exposes the namespaced target `toblib::toblib`, so you can pull it in with `FetchContent` without touching your system.
 
 - Add the following to your `CMakeLists.txt`:
 
@@ -51,8 +49,8 @@ A **simple, easy-to-use** console utilities library for command-line application
   set(FIH_INSTALL     OFF CACHE BOOL "" FORCE)   # don't install fih with your app
 
   FetchContent_Declare(fih
-      GIT_REPOSITORY https://github.com/dryfish09/fih.git
-      GIT_TAG        v3.2.1        # pin to a tag/commit — don't track main
+      GIT_REPOSITORY https://github.com/atob/toblib.git
+      GIT_TAG        v1.0.0        # pin to a tag/commit — don't track main
       GIT_SHALLOW    TRUE
   )
   FetchContent_MakeAvailable(fih)
@@ -64,14 +62,14 @@ A **simple, easy-to-use** console utilities library for command-line application
 - Include the header as usual:
 
   ```cpp
-  #include "fih.hpp"
+  #include "toblib.hpp"
   ```
 
 - (Optional) Fetch a tarball instead of cloning:
 
   ```cmake
-  FetchContent_Declare(fih
-      URL      https://github.com/dryfish09/fih/archive/refs/tags/v3.2.1.tar.gz
+  FetchContent_Declare(toblib
+      URL      https://github.com/atob/toblib/archive/refs/tags/v1.0.0.tar.gz
       URL_HASH SHA256=<sha256>
   )
   FetchContent_MakeAvailable(fih)
@@ -80,17 +78,17 @@ A **simple, easy-to-use** console utilities library for command-line application
 - (Optional) Use the "find_package first, fallback to fetch" pattern:
 
   ```cmake
-  find_package(fih QUIET)
-  if (NOT fih_FOUND)
+  find_package(toblib QUIET)
+  if (NOT toblib_FOUND)
       include(FetchContent)
-      FetchContent_Declare(fih
-          GIT_REPOSITORY https://github.com/dryfish09/fih.git
-          GIT_TAG        v3.2.1
+      FetchContent_Declare(toblib
+          GIT_REPOSITORY https://github.com/atob0/toblib.git
+          GIT_TAG        v1.0.0
       )
-      FetchContent_MakeAvailable(fih)
+      FetchContent_MakeAvailable(toblib)
   endif()
 
-  target_link_libraries(my_app PRIVATE fih::fih)
+  target_link_libraries(my_app PRIVATE toblib::toblib)
   ```
 
 #### Options exposed by `fih`
@@ -101,10 +99,10 @@ A **simple, easy-to-use** console utilities library for command-line application
 | `FIH_INSTALL`     | `OFF`   | Generate `install()`/`export()` rules for packaging. |
 
 > [!TIP]
-> When consuming `fih` via `FetchContent`, leave both options `OFF` — you almost never want a dependency to build its tests or install itself as part of *your* project.
+> When consuming `toblib` via `FetchContent`, leave both options `OFF` — you almost never want a dependency to build its tests or install itself as part of *your* project.
 
 > [!NOTE]
-> If you want to consume `fih` via `find_package(fih CONFIG)`, build/install it once with `-DFIH_INSTALL=ON`. That produces `fihConfig.cmake` + `fihTargets.cmake` under `${CMAKE_INSTALL_LIBDIR}/cmake/fih`, so downstream projects can just `find_package(fih 1.0 REQUIRED)` and `target_link_libraries(... fih::fih)`.
+> If you want to consume `toblib` via `find_package(fih CONFIG)`, build/install it once with `-DFIH_INSTALL=ON`. That produces `fihConfig.cmake` + `fihTargets.cmake` under `${CMAKE_INSTALL_LIBDIR}/cmake/fih`, so downstream projects can just `find_package(toblib 1.0.0 REQUIRED)` and `target_link_libraries(... toblib::toblib)`.
 
 ---
 
@@ -113,7 +111,7 @@ A **simple, easy-to-use** console utilities library for command-line application
 ### 1. Logging
 
 ```cpp
-#include "fih.hpp"
+#include "toblib.hpp"
 
 fih::log(fih::Info, "text");
 ```
@@ -121,7 +119,7 @@ fih::log(fih::Info, "text");
 ### 2. Exit (with auto-flush before exit)
 
 ```cpp
-#include "fih.hpp"
+#include "toblib.hpp"
 
 fih::quit(99);
 ```
@@ -185,4 +183,4 @@ This library is free to use under the **MIT License**. See the [LICENSE](./LICEN
 
 ---
 
-*Made with 🐟 by [@dryfish09](https://github.com/dryfish09). Thanks for visiting!*
+*Made with 🐟 by [@dryfish09](https://github.com/dryfish09) (original author) and [@atob0](https://github.com/atob0) (for continue maintain). Thanks for visiting!*
