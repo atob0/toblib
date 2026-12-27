@@ -1,9 +1,7 @@
-## Fih Library v3.4.0
-Released on 18/12/2026
+## Toblib 1.1.0:
+Released on ??-??-????
 ### What's changed
-- Some improvement about code format
-- Added code comment
-- Added configurable `FIH_VERSION_COMPATIBILITY`, default `SameMinorVersion` (CMake)
-- Added `waitForEnter()` function
-- Integrated `getCurrentTime()` function into `log()` function with option to turn on/off
+- Removed unused `#include`
+### Todo
+- idk
 

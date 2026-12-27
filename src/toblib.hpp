@@ -16,7 +16,6 @@
 #include <chrono>
 #include <stdexcept>
 #include <ctime>
-#include <cstring>
 #include <ios>
 #include <limits>
 // windows.h macros
