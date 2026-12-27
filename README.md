@@ -1,5 +1,5 @@
 
-# toblib — ATob Console Utilities Library
+# toblib — ATob's Library
 
 A **simple, easy-to-use** console utilities library for command-line applications in C++.
 
@@ -49,7 +49,7 @@ A **simple, easy-to-use** console utilities library for command-line application
   set(FIH_INSTALL     OFF CACHE BOOL "" FORCE)   # don't install fih with your app
 
   FetchContent_Declare(fih
-      GIT_REPOSITORY https://github.com/atob/toblib.git
+      GIT_REPOSITORY https://github.com/atob0/toblib.git
       GIT_TAG        v1.0.0        # pin to a tag/commit — don't track main
       GIT_SHALLOW    TRUE
   )
@@ -69,7 +69,7 @@ A **simple, easy-to-use** console utilities library for command-line application
 
   ```cmake
   FetchContent_Declare(toblib
-      URL      https://github.com/atob/toblib/archive/refs/tags/v1.0.0.tar.gz
+      URL      https://github.com/atob0/toblib/archive/refs/tags/v1.0.0.tar.gz
       URL_HASH SHA256=<sha256>
   )
   FetchContent_MakeAvailable(fih)
