@@ -1,5 +1,5 @@
 add_executable(smoke_test test.cpp)
-target_link_libraries(smoke_test PRIVATE fih)
+target_link_libraries(smoke_test PRIVATE toblib)
 if(ANDROID)
     target_link_libraries(smoke_test PRIVATE log)
 endif()
