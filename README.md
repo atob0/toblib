@@ -48,7 +48,7 @@ A **simple, easy-to-use** console utilities library for command-line application
   set(FIH_BUILD_TESTS OFF CACHE BOOL "" FORCE)   # don't build fih's tests
   set(FIH_INSTALL     OFF CACHE BOOL "" FORCE)   # don't install fih with your app
 
-  FetchContent_Declare(fih
+  FetchContent_Declare(toblib
       GIT_REPOSITORY https://github.com/atob0/toblib.git
       GIT_TAG        v1.0.0        # pin to a tag/commit — don't track main
       GIT_SHALLOW    TRUE
